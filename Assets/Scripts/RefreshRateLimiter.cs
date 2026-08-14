@@ -4,7 +4,7 @@ public class RefreshRateLimiter : MonoBehaviour
 {
     void Start()
     {
-        int refreshRate = Screen.currentResolution.refreshRate;
+        double refreshRate = Screen.currentResolution.refreshRateRatio.value;
 
         // Cihaz 120Hz ve üzeriyse, 120 FPS'e ayarla
         if (refreshRate >= 100)
@@ -22,3 +22,4 @@ public class RefreshRateLimiter : MonoBehaviour
         Debug.Log("Target Frame Rate: " + Application.targetFrameRate);
     }
 }
+

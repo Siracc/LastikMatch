@@ -9,7 +9,8 @@ public class ZoneTrigger : MonoBehaviour
         BallController ball = other.GetComponent<BallController>();
         if (ball != null)
         {
-            UpdateInteractability(ball);
+            ball.SetCurrentZone(areaOwner);
+            if (GameManager.Instance != null) GameManager.Instance.CheckRoundOver();
         }
     }
 
@@ -18,7 +19,7 @@ public class ZoneTrigger : MonoBehaviour
         BallController ball = other.GetComponent<BallController>();
         if (ball != null)
         {
-            UpdateInteractability(ball);
+            ball.SetCurrentZone(areaOwner);
         }
     }
 
@@ -30,16 +31,6 @@ public class ZoneTrigger : MonoBehaviour
             ball.CheckZoneStatus();
         }
     }
-
-    private void UpdateInteractability(BallController ball)
-    {
-        if (ball.owner != areaOwner)
-        {
-            ball.SetInteractable(false);
-        }
-        else
-        {
-            ball.SetInteractable(true);
-        }
-    }
 }
+
+
